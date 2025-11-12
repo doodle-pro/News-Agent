@@ -1,0 +1,256 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Enhanced Dark Mode Color Palette with Beautiful Blues and Purples */
+    --background: 222 47% 4%;
+    --foreground: 210 40% 98%;
+    --card: 220 45% 7%;
+    --card-foreground: 210 40% 98%;
+    --popover: 220 45% 7%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 221 83% 63%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 222 47% 12%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 35% 15%;
+    --muted-foreground: 215 25% 70%;
+    --accent: 265 89% 68%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217 35% 15%;
+    --input: 217 35% 15%;
+    --ring: 221 83% 63%;
+    --radius: 0.875rem;
+
+    /* Enhanced Gradient Colors */
+    --gradient-start: 221 83% 63%;
+    --gradient-mid: 265 89% 68%;
+    --gradient-end: 280 85% 70%;
+    --gradient-accent: 195 92% 58%;
+    
+    /* Status Colors */
+    --success: 142 76% 45%;
+    --warning: 38 92% 55%;
+    --info: 199 89% 52%;
+    
+    /* Glow Effects */
+    --glow-primary: 221 83% 63%;
+    --glow-accent: 265 89% 68%;
+    
+    /* Subtle Accents */
+    --surface-glow: 222 47% 8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    min-height: 100vh;
+    font-feature-settings: 'cv11', 'ss01';
+    font-variation-settings: 'opsz' 32;
+    letter-spacing: -0.011em;
+  }
+  
+  /* Enhanced Typography */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+    letter-spacing: -0.025em;
+    font-weight: 700;
+  }
+  
+  h1 {
+    @apply text-5xl md:text-6xl;
+    line-height: 1.1;
+  }
+  
+  h2 {
+    @apply text-4xl md:text-5xl;
+    line-height: 1.15;
+  }
+  
+  h3 {
+    @apply text-2xl md:text-3xl;
+    line-height: 1.25;
+  }
+
+  /* Beautiful Scrollbar Styling */
+  ::-webkit-scrollbar {
+    width: 12px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+    border-left: 1px solid hsl(var(--border));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, hsl(var(--primary)), hsl(var(--accent)));
+    border-radius: 6px;
+    border: 2px solid hsl(var(--background));
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, hsl(var(--accent)), hsl(var(--gradient-end)));
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.4s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.3s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 ease-in-out;
+  }
+
+  .card-hover:hover {
+    @apply shadow-xl -translate-y-1;
+  }
+
+  .gradient-border {
+    @apply relative;
+  }
+
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 2px;
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--gradient-end)), hsl(var(--accent)));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+
+  .glow {
+    box-shadow: 0 0 20px rgba(96, 165, 250, 0.3);
+  }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(var(--gradient-start)), hsl(var(--gradient-mid)), hsl(var(--gradient-end)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .text-gradient-blue {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--gradient-accent)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .bg-gradient-primary {
+    background: linear-gradient(135deg, hsl(var(--gradient-start)), hsl(var(--gradient-mid)));
+  }
+  
+  .bg-gradient-full {
+    background: linear-gradient(135deg, hsl(var(--gradient-start)) 0%, hsl(var(--gradient-mid)) 50%, hsl(var(--gradient-end)) 100%);
+  }
+  
+  .bg-gradient-radial {
+    background: radial-gradient(ellipse at top, hsl(var(--gradient-start) / 0.15), transparent 50%),
+                radial-gradient(ellipse at bottom, hsl(var(--gradient-end) / 0.15), transparent 50%);
+  }
+  
+  .card-glow {
+    box-shadow: 0 0 40px -10px hsl(var(--glow-primary) / 0.3),
+                0 0 80px -20px hsl(var(--glow-accent) / 0.2);
+  }
+  
+  .card-glow-hover:hover {
+    box-shadow: 0 0 50px -10px hsl(var(--glow-primary) / 0.5),
+                0 0 100px -20px hsl(var(--glow-accent) / 0.3),
+                0 20px 40px -10px rgba(0, 0, 0, 0.4);
+  }
+  
+  .enhanced-glass {
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  
+  .shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .shimmer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+    animation: shimmer 2s infinite;
+  }
+  
+  @keyframes shimmer {
+    100% {
+      left: 100%;
+    }
+  }
+  
+  .smooth-transition {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .smooth-transition-slow {
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
